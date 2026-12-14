@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "hireplz Companion",
+  "description": "Compare your skills with a posting and fill basic contact details on request.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "action": { "default_title": "Open hireplz Companion" },
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" }
+}
