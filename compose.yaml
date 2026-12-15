@@ -1,0 +1,83 @@
+name: hireplz
+
+x-api: &api
+  image: hireplz-api:local
+  build: .
+  environment: &api-env
+    DATABASE_URL: postgres://hireplz:hireplz@postgres:5432/hireplz?sslmode=disable
+    DEMO_MODE: ${DEMO_MODE:-true}
+    PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+    JWT_SECRET: ${JWT_SECRET:-}
+    REDIS_URL: redis://redis:6379/0
+    TRUST_WEB_PROXY: "true"
+    MEILI_URL: http://meilisearch:7700
+    MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-dev-hireplz-meili-key}
+    LLM_BASE_URL: ${LLM_BASE_URL:-}
+    LLM_API_KEY: ${LLM_API_KEY:-}
+    LLM_MODEL: ${LLM_MODEL:-}
+    EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+    SMTP_HOST: ${SMTP_HOST:-}
+    SMTP_PORT: ${SMTP_PORT:-587}
+    SMTP_FROM: ${SMTP_FROM:-}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    NOTIFY_EMAIL_RECIPIENTS: ${NOTIFY_EMAIL_RECIPIENTS:-}
+    NOTIFY_TELEGRAM_CHAT_IDS: ${NOTIFY_TELEGRAM_CHAT_IDS:-}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: hireplz
+      POSTGRES_USER: hireplz
+      POSTGRES_PASSWORD: hireplz
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U hireplz -d hireplz"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+    volumes:
+      - postgres:/var/lib/postgresql/data
+  migrate:
+    <<: *api
+    command: ["migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  meilisearch:
+    image: getmeili/meilisearch:v1.16
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-dev-hireplz-meili-key}
+      MEILI_NO_ANALYTICS: "true"
+    volumes:
+      - meili:/meili_data
+  redis:
+    image: redis:8-alpine
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  api:
+    <<: *api
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HIRE_HOST_PORT:-8080}:8080"
+  web:
+    build: ./web
+    environment:
+      API_INTERNAL_URL: http://api:8080
+      ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
+
+volumes:
+  postgres:
+  meili:

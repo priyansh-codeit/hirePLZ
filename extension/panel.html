@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>hireplz Companion</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+  <header><h1>hireplz Companion</h1><p>Compare your skills and fill contact fields on the current tab.</p></header>
+  <label>Your skills <textarea id="skills" rows="3" placeholder="Go, PostgreSQL, React"></textarea></label>
+  <button id="score" type="button">Read posting and compare</button>
+  <output id="result" aria-live="polite"></output>
+  <h2>Contact details</h2>
+  <label>Full name <input id="name" autocomplete="name"></label>
+  <label>Email <input id="email" type="email" autocomplete="email"></label>
+  <label>Phone <input id="phone" type="tel" autocomplete="tel"></label>
+  <button id="fill" type="button">Review fields</button>
+  <p id="review" aria-live="polite" hidden></p>
+  <button id="confirm" type="button" hidden>Fill reviewed fields</button>
+  <output id="status" aria-live="polite"></output>
+  <label class="check"><input type="checkbox" id="remember"> Remember my details on this device</label>
+  <script src="panel.js" type="module"></script>
+</body>
+</html>

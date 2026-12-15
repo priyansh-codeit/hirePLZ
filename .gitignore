@@ -1,0 +1,6 @@
+.env
+node_modules/
+.svelte-kit/
+web/build/
+data/
+coverage/
