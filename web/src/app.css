@@ -214,7 +214,7 @@ svg {
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(35px, 8vw, 112px);
   position: relative;
@@ -905,7 +905,7 @@ svg {
   .job-search-grid,
   .source-panel,
   .workspace-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero-grid {
     padding: 44px 0 54px;
