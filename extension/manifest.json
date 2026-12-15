@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "HirePLZ",
+  "version": "1.0.0",
+  "description": "Review a job, check your skills, and fill basic contact fields on demand.",
+  "minimum_chrome_version": "116",
+  "permissions": ["activeTab", "scripting", "sidePanel", "storage"],
+  "action": {"default_title": "Open HirePLZ"},
+  "background": {"service_worker": "background.js"},
+  "side_panel": {"default_path": "panel.html"}
+}

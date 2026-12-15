@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HirePLZ</title>
+    <link rel="stylesheet" href="panel.css" />
+  </head>
+  <body>
+    <header><strong>hireplz.</strong><span>Application side panel</span></header>
+    <main>
+      <section>
+        <h1>Review this job</h1>
+        <p>Open a posting, then read it with the extension.</p>
+        <button id="read" type="button">Read current posting</button>
+        <div id="posting" hidden>
+          <h2 id="title"></h2>
+          <p id="host"></p>
+          <p id="score"></p>
+          <p id="matched"></p>
+        </div>
+      </section>
+      <form id="profile">
+        <h2>Your local profile</h2>
+        <label>Full name<input name="name" autocomplete="name" /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" /></label>
+        <label>Skills (comma-separated)<textarea name="skills" maxlength="2000"></textarea></label>
+        <button type="submit">Save profile</button>
+      </form>
+      <section>
+        <h2>Application form</h2>
+        <p>Fill empty name and email fields, then review the application on the page.</p>
+        <button id="fill" type="button">Fill contact fields</button>
+      </section>
+      <p id="status" role="status"></p>
+    </main>
+    <script src="panel.js" type="module"></script>
+  </body>
+</html>
