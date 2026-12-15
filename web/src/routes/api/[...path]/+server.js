@@ -1,12 +1,10 @@
-import { env } from '$env/dynamic/private';
+import { backendURL } from '$lib/server/backend.js';
 import { error } from '@sveltejs/kit';
 
-async function forward({ request, params, url, fetch, getClientAddress }) {
+async function forward({ request, params, url, getClientAddress }) {
   const segments = params.path.split('/');
   if (segments.some((segment) => !/^[\w-]+$/.test(segment))) error(404, 'Unknown endpoint');
-  const base = env.API_INTERNAL_URL || 'http://127.0.0.1:8080';
-  const target = new URL('/api/' + segments.map(encodeURIComponent).join('/'), base);
-  target.search = url.search;
+  const target = backendURL(url);
   const headers = new Headers();
   for (const name of ['content-type', 'cookie', 'origin', 'sec-fetch-site']) {
     const value = request.headers.get(name);

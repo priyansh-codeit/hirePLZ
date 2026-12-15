@@ -6,11 +6,13 @@ require (
 	github.com/gofiber/fiber/v2 v2.52.13
 	github.com/gofiber/storage/redis/v3 v3.6.5
 	github.com/jackc/pgx/v5 v5.7.6
+	github.com/vercel/go-bridge v0.0.0-20260827232521-cfc76d26d554
 	golang.org/x/crypto v0.59.0
 )
 
 require (
 	github.com/andybalholm/brotli v1.1.0 // indirect
+	github.com/aws/aws-lambda-go v1.54.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect

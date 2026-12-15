@@ -1,3 +1,6 @@
-import adapter from '@sveltejs/adapter-node';
+import node from '@sveltejs/adapter-node';
+import vercel from '@sveltejs/adapter-vercel';
 
-export default { kit: { adapter: adapter() } };
+const adapter = process.env.HIREPLZ_VERCEL_BUILD === '1' ? vercel() : node();
+
+export default { kit: { adapter } };

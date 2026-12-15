@@ -73,3 +73,9 @@ make verify
 ```
 
 Licensed under [MIT](LICENSE).
+
+## Vercel
+
+Deploy the repository root with **Framework Preset** set to **Other**. The install and build commands in `vercel.json` package SvelteKit and the Go API under one domain. After deploying, visit `/health` to verify the API is ready.
+
+Without `DATABASE_URL`, the site opens in demo mode with sample jobs and temporary workspace data. To persist accounts and workspace data, configure `DATABASE_URL` and a stable `JWT_SECRET` of at least 32 characters. Optionally set `PUBLIC_ORIGIN` to your production HTTPS URL.

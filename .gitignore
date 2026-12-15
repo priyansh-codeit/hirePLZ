@@ -4,3 +4,6 @@ node_modules/
 web/build/
 data/
 coverage/
+
+.vercel/
+.vercel-tools/node_modules/
