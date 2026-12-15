@@ -1,0 +1,10 @@
+{
+  "name": "hireplz",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node deploy/vercel-build.mjs"
+  }
+}
