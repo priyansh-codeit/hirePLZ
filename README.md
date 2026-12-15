@@ -2,6 +2,14 @@
 
 HirePLZ is an India-first tech job catalog and application workspace. It reads public job listings from company hiring platforms and links candidates to the source. The web app, API, workers, and Chrome side panel run from this repository.
 
+## Deploy a public website
+
+[Deploy HirePLZ on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fpriyansh-codeit%2FhirePLZ%2Ftree%2Ffeat%2Ffull-stack-hireplz)
+
+Sign in to Render with GitHub, name the Blueprint, and select **Deploy Blueprint**. Render will create a web service and a PostgreSQL database and show the public URL after the service becomes live. The website and API share that URL.
+
+The Blueprint uses the free plans and loads labeled demo jobs. Render's free PostgreSQL database expires after 30 days. Choose a persistent database plan before using the service for long-term data storage.
+
 ## Run locally
 
 ### Docker Compose

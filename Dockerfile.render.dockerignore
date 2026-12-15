@@ -1,0 +1,9 @@
+.git
+.env
+.env.*
+.hireplz
+bin
+web/.env*
+web/node_modules
+web/.svelte-kit
+web/build
