@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS jobs (
+ id TEXT PRIMARY KEY, source TEXT NOT NULL, board TEXT NOT NULL, title TEXT NOT NULL, company TEXT NOT NULL,
+ city TEXT NOT NULL, country TEXT NOT NULL, mode TEXT NOT NULL, level TEXT NOT NULL, description TEXT NOT NULL,
+ skills TEXT NOT NULL, url TEXT NOT NULL, posted BIGINT NOT NULL, active INTEGER NOT NULL DEFAULT 1,
+ demo INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS jobs_catalog ON jobs(active, country, posted);
+CREATE TABLE IF NOT EXISTS users (
+ id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, password TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+ token TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires BIGINT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
+CREATE TABLE IF NOT EXISTS applications (
+ user_id TEXT NOT NULL REFERENCES users(id), job_id TEXT NOT NULL REFERENCES jobs(id),
+ stage TEXT NOT NULL, note TEXT NOT NULL DEFAULT '', updated BIGINT NOT NULL,
+ reminder BIGINT NOT NULL DEFAULT 0, PRIMARY KEY(user_id, job_id)
+);
+CREATE TABLE IF NOT EXISTS searches (
+ id TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), name TEXT NOT NULL,
+ filters TEXT NOT NULL, channel TEXT NOT NULL, target TEXT NOT NULL, created BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS deliveries (
+ search_id TEXT NOT NULL REFERENCES searches(id) ON DELETE CASCADE, job_id TEXT NOT NULL REFERENCES jobs(id),
+ PRIMARY KEY(search_id, job_id)
+);
+CREATE TABLE IF NOT EXISTS profiles (
+ user_id TEXT PRIMARY KEY REFERENCES users(id), body TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS messages (
+ id TEXT PRIMARY KEY, user_id TEXT NOT NULL, job_id TEXT NOT NULL, sender TEXT NOT NULL,
+ subject TEXT NOT NULL, body TEXT NOT NULL, received BIGINT NOT NULL,
+ FOREIGN KEY (user_id, job_id) REFERENCES applications(user_id, job_id) ON DELETE CASCADE
+);

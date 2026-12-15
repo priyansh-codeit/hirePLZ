@@ -1,0 +1,89 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #21372d;
+  background: #f6f4eb;
+}
+body {
+  margin: 0;
+  min-width: 255px;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  background: #244839;
+  color: #fff;
+  padding: 13px;
+}
+header strong {
+  font-size: 1.3rem;
+  letter-spacing: -0.06em;
+}
+header span,
+p,
+label {
+  font-size: 0.88rem;
+}
+main {
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+section,
+form {
+  background: #fffdf5;
+  padding: 13px;
+  border: 1px solid #d9dece;
+  border-radius: 11px;
+}
+h1,
+h2,
+p {
+  margin: 0 0 8px;
+}
+h1 {
+  font-size: 1.35rem;
+}
+h2 {
+  font-size: 1rem;
+}
+form,
+label {
+  display: grid;
+  gap: 7px;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  box-sizing: border-box;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 7px;
+  border: 1px solid #9cad9d;
+  border-radius: 6px;
+}
+button {
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #284b3a;
+  color: #fff;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #725aa1;
+}
+#posting,
+#status:not(:empty) {
+  margin-top: 9px;
+  padding: 8px;
+  background: #eaf0dd;
+  border-radius: 7px;
+}
