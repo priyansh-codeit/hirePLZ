@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { backendURL } from '$lib/server/backend.js';
 import { error } from '@sveltejs/kit';
 
 async function proxy({ request, url }) {
@@ -12,9 +12,7 @@ async function proxy({ request, url }) {
       });
     }
   }
-  const upstream = new URL(env.API_ORIGIN || 'http://127.0.0.1:8080');
-  upstream.pathname = url.pathname;
-  upstream.search = url.search;
+  const upstream = backendURL(url);
   const headers = new Headers();
   for (const name of ['accept', 'content-type', 'cookie', 'mcp-protocol-version']) {
     const value = request.headers.get(name);

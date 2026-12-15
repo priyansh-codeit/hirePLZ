@@ -1,10 +1,11 @@
 module github.com/priyansh-codeit/hirePLZ
 
-go 1.24.0
+go 1.24.12
 
 require (
 	github.com/gofiber/fiber/v2 v2.52.10
 	github.com/jackc/pgx/v5 v5.7.6
+	github.com/vercel/go-bridge v0.0.0-20260827232521-cfc76d26d554
 	golang.org/x/crypto v0.40.0
 	golang.org/x/net v0.41.0
 	modernc.org/sqlite v1.39.1
@@ -12,6 +13,7 @@ require (
 
 require (
 	github.com/andybalholm/brotli v1.1.0 // indirect
+	github.com/aws/aws-lambda-go v1.54.0 // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
 	github.com/google/uuid v1.6.0 // indirect
 	github.com/jackc/pgpassfile v1.0.0 // indirect

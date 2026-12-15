@@ -2,6 +2,12 @@
 
 HirePLZ is an India-first tech job catalog and application workspace. It reads public job listings from company hiring platforms and links candidates to the source. The web app, API, workers, and Chrome side panel run from this repository.
 
+## Deploy on Vercel
+
+Import this repository into Vercel with **Root Directory** set to the repository root and **Framework Preset** set to **Other**. Keep the install and build commands from `vercel.json`. The build publishes the SvelteKit app and its Go API to the same Vercel domain.
+
+The default Vercel demo uses temporary storage and fictional listings. Demo accounts and saved applications can disappear when Vercel replaces a function instance. For persistent accounts and application history, add a PostgreSQL connection string as `DATABASE_URL` in the Vercel project and redeploy.
+
 ## Deploy a public website
 
 [Deploy HirePLZ on Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fpriyansh-codeit%2FhirePLZ%2Ftree%2Ffeat%2Ffull-stack-hireplz)

@@ -7,3 +7,6 @@ web/node_modules/
 web/.svelte-kit/
 web/build/
 bin/
+.vercel/
+
+.vercel-tools/node_modules/
